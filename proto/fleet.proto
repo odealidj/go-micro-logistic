@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package pb;
+option go_package = "go-micro-logistic/pb";
+
+service FleetService {
+    rpc CheckCourierAvailability (CheckCourierRequest) returns (CheckCourierResponse);
+}
+
+message CheckCourierRequest {}
+
+message CheckCourierResponse {
+    bool is_available = 1;
+    int32 available_count = 2;
+}
