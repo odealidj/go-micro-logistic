@@ -7,7 +7,7 @@ import (
 
 type Tracking struct {
 	ID             string            `json:"id" gorm:"type:uuid;default:gen_random_uuid();primaryKey"`
-	ShipmentID     string            `json:"shipment_id" gorm:"type:uuid"`
+	ShipmentID     string            `json:"shipment_id" gorm:"type:uuid;uniqueIndex"`
 	TrackingNumber string            `json:"tracking_number" gorm:"uniqueIndex"`
 	Status         string            `json:"status"`
 	CreatedAt      time.Time         `json:"created_at"`

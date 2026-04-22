@@ -13,7 +13,7 @@ type Courier struct {
 
 type Assignment struct {
 	ID         string    `json:"id" gorm:"type:uuid;default:gen_random_uuid();primaryKey"`
-	ShipmentID string    `json:"shipment_id" gorm:"type:uuid"`
+	ShipmentID string    `json:"shipment_id" gorm:"type:uuid;uniqueIndex"`
 	CourierID  string    `json:"courier_id" gorm:"type:uuid"`
 	Status     string    `json:"status"` // ASSIGNED, COMPLETED
 	AssignedAt time.Time `json:"assigned_at"`

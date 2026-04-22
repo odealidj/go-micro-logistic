@@ -2,6 +2,7 @@ package usecase
 
 import (
 	"errors"
+	"strings"
 	"go-micro-logistic/internal/fleet/domain"
 )
 
@@ -29,5 +30,9 @@ func (u *fleetUseCase) ProcessAssignment(shipmentID string) error {
 	if len(couriers) == 0 {
 		return errors.New("no available couriers")
 	}
-	return u.repo.AssignCourier(shipmentID, couriers[0].ID)
+	err = u.repo.AssignCourier(shipmentID, couriers[0].ID)
+	if err != nil && strings.Contains(err.Error(), "duplicate key value violates unique constraint") {
+		return nil
+	}
+	return err
 }

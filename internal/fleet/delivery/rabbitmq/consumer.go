@@ -34,11 +34,18 @@ func StartWorkerPool(rmq *rabbitmq.RabbitMQ, uc domain.FleetUseCase, numWorkers 
 					continue
 				}
 
+				traceID := ""
+				if d.Headers != nil && d.Headers["trace_id"] != nil {
+					traceID = d.Headers["trace_id"].(string)
+				}
+
 				if err := uc.ProcessAssignment(event.ShipmentID); err != nil {
+					logger.WithTrace(traceID).Error("Failed to process assignment", zap.Error(err), zap.String("shipment_id", event.ShipmentID))
 					d.Nack(false, true)
 					continue
 				}
 
+				logger.WithTrace(traceID).Info("Successfully assigned courier", zap.String("shipment_id", event.ShipmentID))
 				d.Ack(false)
 			}
 		}()

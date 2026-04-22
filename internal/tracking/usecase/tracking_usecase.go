@@ -4,6 +4,7 @@ import (
 	"go-micro-logistic/internal/tracking/domain"
 	"context"
 	"fmt"
+	"strings"
 	"time"
 )
 
@@ -25,7 +26,12 @@ func (u *trackingUseCase) CreateTracking(ctx context.Context, shipmentID string)
 		CreatedAt:      time.Now(),
 	}
 
-	return u.repo.Create(tracking)
+	err := u.repo.Create(tracking)
+	if err != nil && strings.Contains(err.Error(), "duplicate key value violates unique constraint") {
+		// Log and ignore to satisfy idempotency
+		return nil
+	}
+	return err
 }
 
 func (u *trackingUseCase) GetTracking(ctx context.Context, trackingNumber string) (*domain.Tracking, error) {

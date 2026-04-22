@@ -46,7 +46,16 @@ func main() {
 	}
 	defer rabbitMQ.Close()
 
-	grpcClient, err := grpc_client.NewGrpcClient("localhost:50051", "localhost:50052")
+	userGrpcURL := os.Getenv("USER_SERVICE_GRPC_URL")
+	if userGrpcURL == "" {
+		userGrpcURL = "localhost:50051"
+	}
+	fleetGrpcURL := os.Getenv("FLEET_SERVICE_GRPC_URL")
+	if fleetGrpcURL == "" {
+		fleetGrpcURL = "localhost:50052"
+	}
+
+	grpcClient, err := grpc_client.NewGrpcClient(userGrpcURL, fleetGrpcURL)
 	if err != nil {
 		logger.Log.Fatal("Failed to init gRPC client", zap.Error(err))
 	}

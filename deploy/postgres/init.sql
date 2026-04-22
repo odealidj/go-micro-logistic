@@ -1,5 +1,5 @@
-CREATE DATABASE user_db;
-CREATE DATABASE shipment_db;
-CREATE DATABASE fleet_db;
-CREATE DATABASE tracking_db;
-CREATE DATABASE notification_db;
+CREATE DATABASE logistic_user;
+CREATE DATABASE logistic_shipment;
+CREATE DATABASE logistic_fleet;
+CREATE DATABASE logistic_tracking;
+CREATE DATABASE logistic_notification;
